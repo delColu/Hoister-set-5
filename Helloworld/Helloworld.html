@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World</title>
+</head>
+<body>
+    <Script>
+        document.write("<br>Step 1<br>")
+        function startTrip(){
+          return document.write("Trip Planning Started!!!<br>");
+        }
+
+        function calculateMiles(){
+            var day1 = 120;
+            var day2 = 180;
+            var total = day1 + day2;
+            return document.write(total + " Miles<br>")
+        }
+
+        startTrip();
+        calculateMiles();
+
+        document.write("<br>Step 2<br>")
+        function bookFlight(destination, days){
+            if(destination == null){
+                return document.write("Unknown Destination<br>")
+            }
+
+          return document.write("Booked flight to " + destination + " for " + days + " days<br>");
+        }
+
+        bookFlight("Bolivia", 62);
+        bookFlight("America", 15);
+        bookFlight("Jackstone", 73);
+        bookFlight( null, 10);
+
+        document.write("<br>Step 3<br>")
+        function hotelCost(nights){
+            if(!typeof nights === 'number' ){
+                document.write("That is not a number");
+            }
+            let rent = nights * 100;
+          return document.write("Rent for " + nights + " nights is $" + rent + "<br>");
+        }
+        function isBudgetExceeded(cost, budget){
+            if(cost>budget){
+                return document.write("Cost: " + cost + " - " + "Budget: " + budget + " = " + (budget-cost) + "<br>Budget exceeded<br>"); 
+            } else {
+                return document.write("Cost: " + cost + " - " + "Budget: " + budget + " = " + (budget-cost) + "<br>You're good. You have $" + (budget-cost) +  " left<br>");
+            }
+        }
+        hotelCost(50);
+        isBudgetExceeded(1200,1000);
+        isBudgetExceeded(800, 1500);
+
+        document.write("<br>Step 4<br>")
+        function multiplyExpenses(expense, days){
+            if(!typeof expense === 'number' ){
+                document.write("That is not a number");
+            }
+            if(!typeof days === 'number' ){
+                document.write("That is not a number");
+            }
+          return expense * days;
+        }
+        function tripTotal(expense, days){
+            let expenses = multiplyExpenses(expense, days);
+            let raisedbytax = expenses * 1.10;
+          return document.write("Trip Total: $" + raisedbytax + "<br>");
+        }
+
+        tripTotal(200,5);
+
+        document.write("<br>Step 5<br>")
+        var planner = "Travel Planner<br>";
+
+        function printPlanner(){
+            var triptype = "Adventure";
+            let triptype2 = "Adventure";
+          return document.write(planner + triptype +  "<br>");
+        }
+        printPlanner();
+        // document.write(triptype + " " + triptype2);
+        // This causes an error ^
+        //document.write(planner);   // This doesn't 
+
+        document.write("<br>Step 6<br>")
+        document.write("Nights " + " " +  hotelCost(daysExample) + "<br>");
+        var daysExample = 50;
+        document.write("Nights " + " " + hotelCost(daysExample) + "<br>");
+    </Script>
+    
+</body>
+</html>
